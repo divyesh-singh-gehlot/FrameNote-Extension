@@ -143,48 +143,30 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.line(margin, y, pageWidth - margin, y);
     y += 10;
 
-    // Clean & prepare lines
-    const cleanedLines = rawText
-        .split(/\n+/)
-        .map(line => line.trim().replace(/^\*+\s*/, '')) // remove starting asterisks
-        .filter(Boolean);
+    // Clean and group text into paragraphs
+    const paragraphs = rawText
+        .split(/\n{2,}/) // Double newlines separate paragraphs
+        .map(p => p.replace(/^\*+\s*/, "").trim()) // Remove bullet asterisks
+        .filter(Boolean); // Remove empty blocks
 
+    doc.setFont("Times", "normal");
     doc.setFontSize(12);
 
-    for (let line of cleanedLines) {
+    // Render each paragraph
+    for (let paragraph of paragraphs) {
         if (y > pageHeight - margin) {
             doc.addPage();
             y = margin;
         }
 
-        if (line.includes(":")) {
-            const [label, ...rest] = line.split(":");
-            const value = rest.join(":").trim();
-
-            // Label
-            doc.setFont("Times", "bold");
-            const labelText = `${label.trim()}:`;
-            const labelWidth = doc.getTextWidth(labelText);
-            doc.text(labelText, margin, y);
-
-            // Value
-            doc.setFont("Times", "normal");
-            const wrappedValue = doc.splitTextToSize(value, maxLineWidth - labelWidth - 4);
-            doc.text(wrappedValue, margin + labelWidth + 4, y);
-
-            y += wrappedValue.length * lineHeight;
-        } else {
-            doc.setFont("Times", "normal");
-            const wrapped = doc.splitTextToSize(line, maxLineWidth);
-            doc.text(wrapped, margin, y);
-            y += wrapped.length * lineHeight;
-        }
-
-        y += 4; // spacing
+        const lines = doc.splitTextToSize(paragraph, maxLineWidth);
+        doc.text(lines, margin, y);
+        y += lines.length * lineHeight + 6; // paragraph spacing
     }
 
     doc.save("video-notes.pdf");
 });
+
 
 
 });
