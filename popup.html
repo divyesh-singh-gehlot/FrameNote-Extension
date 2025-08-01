@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FrameNote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📘 FrameNote</h1>
+
+    <textarea id="live-transcript" rows="6" readonly style="width:100%; margin-top: 10px; font-size: 0.9rem;"></textarea>
+
+    <button id="generate-notes">🪄 Generate Notes</button>
+    <p id="loading" style="display: none;">⏳ Processing subtitles with Gemini...</p>
+
+    <div id="output-container">
+      <pre id="notes-output"></pre>
+    </div>
+
+    <div id="footer">
+      <button id="copy-notes">📋 Copy</button>
+      <button id="open-settings">⚙ Settings</button>
+      <button id="download-pdf">📄 Download PDF</button>
+    </div>
+  </div>
+
+  <script src="utils/jspdf.umd.min.js"></script>
+  <script src="utils/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

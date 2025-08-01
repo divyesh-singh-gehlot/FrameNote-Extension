@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FrameNote – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f7fb;
+      padding: 2rem;
+      max-width: 600px;
+      margin: auto;
+      color: #222;
+    }
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin: 1rem 0 0.4rem;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      background: #0074e0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005bbb;
+    }
+    #status {
+      margin-top: 1rem;
+      color: green;
+    }
+    .guide {
+      margin-top: 2rem;
+      background: #fff;
+      padding: 1rem;
+      border-left: 4px solid #0074e0;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .guide h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .guide ol {
+      padding-left: 1.2rem;
+      line-height: 1.6;
+    }
+    .guide a {
+      color: #0074e0;
+      text-decoration: none;
+    }
+    .guide a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔑 Set Up Gemini API Key</h1>
+
+  <label for="gemini-key">Your Gemini API Key</label>
+  <input type="text" id="gemini-key" placeholder="Paste your Gemini API key here..." />
+  <button id="save-btn">Save</button>
+  <p id="status"></p>
+
+  <div class="guide">
+    <h2>How to Get Your Gemini API Key:</h2>
+    <ol>
+      <li>Go to <a href="https://makersuite.google.com/app/apikey" target="_blank">makersuite.google.com/app/apikey</a>.</li>
+      <li>Log in with your Google account.</li>
+      <li>Click <strong>“Create API Key”</strong> if you haven’t already.</li>
+      <li>Copy the API key shown on the screen.</li>
+      <li>Paste it into the field above and click <strong>Save</strong>.</li>
+    </ol>
+    <p><strong>Note:</strong> Your Google account must have billing enabled for Google Cloud. This is required by Gemini API, even for free-tier use.</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #f4f7fb;
+  padding: 1rem;
+  width: 300px;
+  color: #222;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  background-color: #0074e0;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+button:hover {
+  background-color: #005bbb;
+}
+
+textarea {
+  width: 100%;
+  height: 200px;
+  padding: 0.7rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  background: white;
+  color: #222;
+}
+
+#loading {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: #444;
+}
+
+#notes-section {
+  margin-top: 1rem;
+}
+
+#download-pdf {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #download-pdf:hover {
+    background-color: #45a049;
+  }
